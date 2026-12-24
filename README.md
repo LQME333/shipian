@@ -53,6 +53,8 @@ Shipian saves the Bilibili video you are watching as an MP4, on Windows and Mac,
 
 You can close the video page during a download, but not the browser. Keep the videos for yourself: many authors do not allow reposting.
 
+Copyright (C) 2026 LQME333. Licensed under [GPL 3.0](LICENSE) with [attribution terms](NOTICE.md): if you publish a modified version, share its source, credit LQME333 and link to the [original project](https://github.com/LQME333/shipian).
+
 ## Español
 
 Shipian guarda en MP4 el vídeo de Bilibili que estás viendo, en Windows y Mac, sin instalar nada más.
@@ -64,8 +66,16 @@ Shipian guarda en MP4 el vídeo de Bilibili que estás viendo, en Windows y Mac,
 
 Puedes cerrar la página del vídeo durante la descarga, pero no el navegador. Guarda los vídeos solo para ti: muchos autores no permiten volver a publicarlos.
 
+Copyright (C) 2026 LQME333. Licencia [GPL 3.0](LICENSE) con [condiciones de atribución](NOTICE.md): si publicas una versión modificada, comparte su código, menciona a LQME333 y enlaza el [proyecto original](https://github.com/LQME333/shipian).
+
 ## 开发
 
 没有构建步骤，改完代码在扩展页点刷新就行。测试：`node --test test/lib.test.js`。
 
 `vendor/mediabunny.min.mjs` 是 [Mediabunny](https://mediabunny.dev) 1.66.8，使用 MPL-2.0 许可，未经修改。
+
+## 协议
+
+Copyright (C) 2026 LQME333，以 [GPL 3.0](LICENSE) 发布，并附加[署名条款](NOTICE.md)。
+
+欢迎使用、修改和分享。发布修改版时，请公开源代码，保留作者署名和[原项目链接](https://github.com/LQME333/shipian)，不要说成是自己原创的。
