@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light dark;
+  --navy: #14213a;
+  --film: #ffcf33;
+  --ground: light-dark(#f2f5fa, #121b2d);
+  --raised: light-dark(#ffffff, #1c2840);
+  --ink: light-dark(#14213a, #eaf0fb);
+  --soft: light-dark(#5a6780, #9dabc6);
+  --line: light-dark(#d5dce8, #2e3c58);
+  --bad: light-dark(#b3261e, #ff9c93);
+  --good: light-dark(#1f7a4d, #7fd8a8);
+  --pick: light-dark(#14213a, #ffcf33);
+  --pick-ink: light-dark(#ffffff, #14213a);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+/* Chrome gives a popup at most 800 by 600 pixels, so the list sits beside the video, not below it. */
+body {
+  display: grid;
+  grid-template-columns: 380px 360px;
+  width: 740px;
+  max-height: 600px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font: 13px/1.5 "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+
+/* The cover doubles as the progress bar: colour spreads across it as the file comes in. */
+.frame { position: relative; display: block; overflow: hidden; background: var(--navy); --at: 100%; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame .grey { filter: grayscale(1) brightness(.62); }
+.frame .lit { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.frame .head { position: absolute; inset: 0 auto 0 var(--at); width: 3px; margin-left: -3px; background: var(--film); opacity: 0; }
+.frame.busy .head { opacity: 1; }
+.frame.busy .lit, .frame.busy .head { transition: clip-path .5s linear, left .5s linear; }
+.frame.failed .lit { opacity: 0; }
+
+/* The cover gives up height when there are many choices, so everything stays in view. */
+#video { display: flex; flex-direction: column; min-width: 0; max-height: 600px; overflow-y: auto; }
+#video > * { flex: none; }
+#video > figure.cover { flex: 0 1 204px; min-height: 84px; }
+figcaption {
+  position: absolute; right: 10px; bottom: 10px; padding: 1px 7px; border-radius: 4px;
+  background: rgb(20 33 58 / .84); color: #fff; font-size: 12px;
+}
+
+.about { padding: 14px 16px 0; }
+h1 { font-size: 16px; line-height: 1.45; font-weight: 600; text-wrap: pretty; overflow-wrap: anywhere; }
+.about h1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.owner { color: var(--soft); margin-top: 2px; }
+
+form { padding: 14px 16px 16px; display: grid; gap: 12px; }
+.part { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+.part span, legend { color: var(--soft); }
+select {
+  width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--raised); text-overflow: ellipsis;
+}
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choices label { position: relative; }
+.choices input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choices span {
+  display: block; padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--raised);
+}
+.choices label:hover span { border-color: var(--soft); }
+.choices input:checked + span { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+.choices input:focus-visible + span { outline: 2px solid var(--pick); outline-offset: 2px; }
+.hint { color: var(--soft); font-size: 12px; margin-top: -4px; }
+
+.go {
+  display: flex; align-items: baseline; justify-content: center; gap: 8px; width: 100%; padding: 11px 16px;
+  border-radius: 8px; background: var(--film); color: var(--navy);
+}
+.go b { font-size: 15px; font-weight: 600; }
+.go:hover { background: #ffd95c; }
+.go:active { background: #f2bf1d; }
+.go:disabled { background: var(--line); color: var(--soft); cursor: default; }
+.quiet { color: var(--soft); padding: 2px 4px; border-radius: 4px; }
+.quiet:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.all { justify-self: center; }
+
+aside { position: relative; min-height: 440px; border-left: 1px solid var(--line); }
+aside > div { position: absolute; inset: 0; display: flex; flex-direction: column; }
+#list { flex: 1; display: flex; flex-direction: column; min-height: 0; padding-top: 12px; }
+#empty { padding: 4px 16px; color: var(--soft); }
+#list header { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 4px 16px; }
+h2 { font-size: 13px; font-weight: 600; }
+#jobs { list-style: none; padding: 0; overflow-y: auto; scrollbar-width: thin; }
+#jobs li { display: grid; grid-template-columns: 72px 1fr auto 24px; align-items: center; gap: 1px 10px; padding: 7px 12px 7px 16px; }
+.thumb { grid-row: 1 / 3; width: 72px; height: 42px; border-radius: 4px; }
+.words { display: contents; }
+.words b { grid-column: 2 / 4; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.words small { grid-area: 2 / 2; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 7px; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--soft); }
+/* Shows what was saved, so the same video in two qualities can be told apart. */
+.words i {
+  padding: 0 5px; border-radius: 3px; background: var(--line); color: var(--ink);
+  font-style: normal; font-size: 11px; line-height: 16px; white-space: nowrap;
+}
+li.failed small span { color: var(--bad); }
+li.done small span { color: var(--good); }
+.act { grid-area: 2 / 3; white-space: nowrap; color: var(--ink); }
+.drop { grid-area: 1 / 4 / 3; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px; color: var(--soft); }
+.drop:hover { background: var(--line); color: var(--ink); }
+.drop svg { width: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+footer { display: flex; justify-content: flex-end; padding: 6px 12px 8px; border-top: 1px solid var(--line); }
+footer label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--soft); }
+footer select { width: auto; height: 24px; padding: 0 2px; border: 0; background: var(--ground); font-size: 12px; }
+footer select:hover { color: var(--ink); }
+
+.notice { padding: 28px 24px 26px; }
+.notice p { margin-top: 6px; color: var(--soft); }
+.notice .go { margin-top: 18px; }
+
+.skeleton i { display: block; height: 14px; margin: 14px 90px 0 16px; border-radius: 4px; background: var(--line); }
+.skeleton i.cover { height: 204px; margin: 0; border-radius: 0; }
+
+/* Nothing to download and nothing in the list: a small popup is enough. */
+body.bare { display: block; width: 380px; }
+body.bare aside { min-height: 0; border: 0; }
+body.bare aside > div { position: static; }
+body.bare #list { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame.busy .lit, .frame.busy .head { transition: none; }
+}

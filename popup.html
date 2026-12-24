@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Shipian</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="video" aria-live="polite">
+    <div class="skeleton"><i class="cover"></i><i></i><i></i></div>
+  </main>
+  <aside><div>
+  <section id="list" aria-labelledby="list-title">
+    <header><h2 id="list-title" data-t="list"></h2><button type="button" id="clear" class="quiet" data-t="clear"></button></header>
+    <ol id="jobs"></ol>
+    <p id="empty" data-t="empty"></p>
+  </section>
+
+  <footer><label><span data-t="language"></span><select id="language"></select></label></footer>
+  </div></aside>
+
+  <template id="video-view">
+    <figure class="frame cover">
+      <img class="grey" alt="" referrerpolicy="no-referrer">
+      <img class="lit" alt="" referrerpolicy="no-referrer">
+      <span class="head"></span>
+      <figcaption></figcaption>
+    </figure>
+    <div class="about">
+      <h1></h1>
+      <p class="owner"></p>
+    </div>
+    <form>
+      <label class="part" hidden><span data-t="part"></span><select name="part"></select></label>
+      <fieldset class="quality"><legend data-t="quality"></legend><div class="choices"></div></fieldset>
+      <fieldset class="sound" hidden>
+        <legend data-t="sound"></legend>
+        <div class="choices">
+          <label><input type="radio" name="sound" value="normal" checked><span data-t="plain"></span></label>
+          <label><input type="radio" name="sound" value="hires"><span data-t="lossless"></span></label>
+        </div>
+      </fieldset>
+      <p class="hint" hidden></p>
+      <button class="go" type="submit"><b></b><span></span></button>
+      <button class="all quiet" type="button" hidden></button>
+    </form>
+  </template>
+
+  <template id="notice-view">
+    <div class="notice"><h1></h1><p></p><button type="button" class="go" hidden><b></b></button></div>
+  </template>
+
+  <template id="job-view">
+    <li>
+      <span class="frame thumb">
+        <img class="grey" alt="" referrerpolicy="no-referrer">
+        <img class="lit" alt="" referrerpolicy="no-referrer">
+        <span class="head"></span>
+      </span>
+      <span class="words"><b></b><small><i></i><span role="status"></span></small></span>
+      <button type="button" class="act quiet"></button>
+      <button type="button" class="drop"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+    </li>
+  </template>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
